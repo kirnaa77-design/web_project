@@ -1,0 +1,9 @@
+<?php
+//session_start();
+	require 'connect.php';
+	$id=$_SESSION['admin_id'];
+	// search query for admin login
+	$query = $conn->query("SELECT * FROM `admin` WHERE `admin_id` = '$id'") or die($conn->error);
+	$fetch = $query->fetch_array();
+	$name = $fetch['name'];
+?>
